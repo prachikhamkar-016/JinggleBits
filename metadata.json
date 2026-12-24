@@ -1,0 +1,6 @@
+{
+  "name": "SANTORA",
+  "description": "Where Christmas Dreams Come to Life. A cinematic winter wonderland landing experience and curated Christmas market preview for TECH XMAS 2026.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,540 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest: #164B35;
+  --color-burgundy: #8F1D2C;
+  --color-cream: #FFF8EB;
+  --color-gold: #D5B46A;
+  --color-charcoal: #252525;
+  --color-obsidian: #0F1419;
+  --color-frost: #EEF1F4;
+  --color-stone: #D8CEC2;
+
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #0F1419;
+    color: #FFF8EB;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  button,
+  a {
+    cursor: pointer;
+  }
+}
+
+/* Subtle cinematic Ken Burns breathing motion for the winter hero background */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: scale(1.085) translate3d(-0.8%, -0.6%, 0);
+  }
+  100% {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+}
+
+/* Gentle entrance reveal for hero media */
+@keyframes heroMediaReveal {
+  0% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.03);
+  }
+}
+
+/* Smooth editorial fade-and-rise for hero typography */
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Subtle vertical shimmer sweep on primary CTA hover */
+@keyframes goldSweep {
+  0% {
+    transform: translate3d(-130%, 0, 0) skewX(-20deg);
+  }
+  100% {
+    transform: translate3d(220%, 0, 0) skewX(-20deg);
+  }
+}
+
+/* Subtle downward scroll indicator stem */
+@keyframes scrollLine {
+  0% {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  65% {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+  66% {
+    transform: scaleY(1);
+    transform-origin: bottom;
+    opacity: 1;
+  }
+  100% {
+    transform: scaleY(0);
+    transform-origin: bottom;
+    opacity: 0;
+  }
+}
+
+/* Slow ambient glow pulse for golden winter atmosphere */
+@keyframes warmGlowDrift {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+}
+
+/* Snow mist sweep during the Enter Market cinematic transition */
+@keyframes snowSweepCurtain {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 100%, 0) scale(1.04);
+  }
+  28% {
+    opacity: 1;
+    transform: translate3d(0, 0%, 0) scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: translate3d(0, 0%, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(0, -100%, 0) scale(1.04);
+  }
+}
+
+/* Interlocking emblem reveal during market entrance */
+@keyframes ringExpandFade {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  75% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.12);
+  }
+}
+
+/* Slow editorial marquee in closing charcoal chapter */
+@keyframes marqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Drawer enter animation */
+@keyframes drawerSlideIn {
+  0% {
+    transform: translate3d(100%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-hero-reveal {
+  animation: heroMediaReveal 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 28s ease-in-out infinite;
+}
+
+.animate-fade-up {
+  opacity: 0;
+  animation: fadeSlideUp 0.95s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-scroll-line {
+  animation: scrollLine 2.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+
+.animate-warm-glow {
+  animation: warmGlowDrift 9s ease-in-out infinite;
+}
+
+.animate-snow-sweep {
+  animation: snowSweepCurtain 1.75s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+}
+
+.animate-ring-emblem {
+  animation: ringExpandFade 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-marquee {
+  animation: marqueeScroll 34s linear infinite;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.cta-gold-sweep::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 248, 235, 0.38),
+    transparent
+  );
+  transform: translate3d(-130%, 0, 0) skewX(-20deg);
+  pointer-events: none;
+}
+
+.cta-gold-sweep:hover::after {
+  animation: goldSweep 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Fluted deep burgundy boutique wall texture inspired by showroom reference */
+.bg-fluted-burgundy {
+  background-color: #5E141E;
+  background-image: repeating-linear-gradient(
+    90deg,
+    rgba(18, 4, 7, 0.36) 0px,
+    rgba(18, 4, 7, 0.36) 2px,
+    rgba(143, 29, 44, 0.42) 2px,
+    rgba(164, 42, 58, 0.25) 7px,
+    rgba(66, 12, 20, 0.5) 14px,
+    rgba(18, 4, 7, 0.36) 16px
+  );
+}
+
+/* Subtle glossy reflective floor gradient for showroom product stage */
+.stage-reflection-mask {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 82%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 82%);
+}
+
+/* Soft glass door specular sheen */
+.glass-door-sheen {
+  background: linear-gradient(
+    118deg,
+    rgba(255, 248, 235, 0.16) 0%,
+    rgba(255, 248, 235, 0.03) 34%,
+    rgba(213, 180, 106, 0.08) 54%,
+    rgba(255, 248, 235, 0.02) 100%
+  );
+}
+
+/* Subtle architectural hotspot pulse ring */
+@keyframes hotspotBreath {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.38);
+    opacity: 0.15;
+  }
+}
+
+.animate-hotspot-ring {
+  animation: hotspotBreath 2.8s ease-in-out infinite;
+}
+
+/* =========================================================
+   PART 3: FIVE-NICHE ILLUMINATED CHRISTMAS SHOWROOM STYLES
+   ========================================================= */
+.font-newsreader {
+  font-family: "Newsreader", Georgia, "Times New Roman", serif;
+  font-optical-sizing: auto;
+}
+
+.font-dmsans {
+  font-family: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Dark forest-green architectural slate stone texture */
+.niche-stone-wall {
+  background-color: #10291F;
+  background-image:
+    radial-gradient(ellipse 100% 60% at 50% 0%, rgba(214, 180, 106, 0.06) 0%, transparent 62%),
+    radial-gradient(circle at 18% 35%, rgba(20, 23, 19, 0.45) 0%, transparent 45%),
+    radial-gradient(circle at 82% 28%, rgba(20, 23, 19, 0.5) 0%, transparent 42%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(10, 20, 16, 0.35) 0px,
+      rgba(10, 20, 16, 0.35) 1px,
+      transparent 1px,
+      transparent 160px
+    ),
+    repeating-linear-gradient(
+      180deg,
+      rgba(255, 248, 235, 0.018) 0px,
+      rgba(255, 248, 235, 0.018) 1px,
+      transparent 1px,
+      transparent 88px
+    ),
+    linear-gradient(180deg, #0E2219 0%, #10291F 42%, #0C1A14 100%);
+}
+
+/* Glossy dark reflective stone floor beneath niches */
+.niche-floor-reflection-mask {
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.46) 0%, rgba(0, 0, 0, 0.08) 56%, rgba(0, 0, 0, 0) 88%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.46) 0%, rgba(0, 0, 0, 0.08) 56%, rgba(0, 0, 0, 0) 88%);
+}
+
+/* Authentic PUFFLE blur-streak motion curve for surrounding dimmed niches */
+@keyframes nicheBlurIn {
+  0% {
+    filter: brightness(1) blur(0px);
+  }
+  40% {
+    filter: brightness(0.7) blur(5px);
+  }
+  100% {
+    filter: brightness(0.32) blur(1.8px);
+  }
+}
+
+@keyframes nicheBlurOut {
+  0% {
+    filter: brightness(0.32) blur(1.8px);
+  }
+  50% {
+    filter: brightness(0.7) blur(4px);
+  }
+  100% {
+    filter: brightness(1) blur(0px);
+  }
+}
+
+@keyframes nicheBlurPulse {
+  0% {
+    filter: brightness(0.32) blur(1.8px);
+  }
+  40% {
+    filter: brightness(0.55) blur(5px);
+  }
+  100% {
+    filter: brightness(0.32) blur(1.8px);
+  }
+}
+
+.anim-niche-blur-in {
+  animation: nicheBlurIn 1400ms ease-in-out forwards;
+}
+
+.anim-niche-blur-out {
+  animation: nicheBlurOut 1250ms ease-in-out forwards;
+}
+
+.anim-niche-blur-pulse {
+  animation: nicheBlurPulse 1400ms ease-in-out forwards;
+}
+
+/* Floating top pill squish & bag bubble pop upon landing */
+@keyframes pillSquish {
+  0% {
+    transform: translateX(-50%) scale(1);
+  }
+  32% {
+    transform: translateX(-50%) scale(0.93);
+  }
+  68% {
+    transform: translateX(-50%) scale(1.05);
+  }
+  100% {
+    transform: translateX(-50%) scale(1);
+  }
+}
+
+@keyframes pillSquishMobile {
+  0% {
+    transform: scale(1);
+  }
+  32% {
+    transform: scale(0.93);
+  }
+  68% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes bubbleBump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.45);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes heartPop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.38);
+  }
+  70% {
+    transform: scale(0.92);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.anim-pill-squish {
+  animation: pillSquish 420ms ease-out;
+}
+
+.anim-pill-squish-mobile {
+  animation: pillSquishMobile 420ms ease-out;
+}
+
+.anim-bubble-bump {
+  animation: bubbleBump 480ms ease-out;
+}
+
+.anim-heart-pop {
+  animation: heartPop 360ms ease-out;
+}
+
+/* Subtle toast confirmation */
+@keyframes toastInOut {
+  0% {
+    opacity: 0;
+    transform: translate3d(-50%, 10px, 0);
+  }
+  14% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+  82% {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-50%, -6px, 0);
+  }
+}
+
+.anim-toast {
+  animation: toastInOut 2200ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Parabolic Add-to-Bag flight inner trajectory */
+@keyframes flyArcVertical {
+  0% {
+    transform: translate3d(0, var(--fly-start-y, 0px), 0) scale(1);
+    border-radius: 16%;
+    opacity: 1;
+  }
+  40% {
+    transform: translate3d(0, calc(var(--fly-start-y, 0px) * 0.45 + var(--fly-end-y, 0px) * 0.55 - 24px), 0) scale(0.5);
+    border-radius: 50%;
+    opacity: 1;
+  }
+  72% {
+    transform: translate3d(0, var(--fly-peak-y, 0px), 0) scale(0.22);
+    border-radius: 50%;
+    opacity: 0.98;
+  }
+  100% {
+    transform: translate3d(0, var(--fly-end-y, 0px), 0) scale(0.06);
+    border-radius: 50%;
+    opacity: 0.85;
+  }
+}
+
+.anim-fly-inner {
+  animation: flyArcVertical 900ms linear forwards;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-reveal,
+  .animate-ken-burns,
+  .animate-fade-up,
+  .animate-scroll-line,
+  .animate-warm-glow,
+  .animate-marquee,
+  .animate-snow-sweep,
+  .animate-ring-emblem,
+  .animate-drawer-in,
+  .animate-hotspot-ring,
+  .anim-niche-blur-in,
+  .anim-niche-blur-out,
+  .anim-niche-blur-pulse,
+  .anim-pill-squish,
+  .anim-pill-squish-mobile,
+  .anim-bubble-bump,
+  .anim-heart-pop,
+  .anim-toast,
+  .anim-fly-inner {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .cta-gold-sweep:hover::after {
+    animation: none !important;
+  }
+}
