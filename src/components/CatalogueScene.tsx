@@ -2,19 +2,20 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Check,
-  Eye,
   Heart,
   Search,
   ShoppingBag,
-  Star,
+  Sparkles,
   X,
 } from 'lucide-react';
 import {
   CATALOG_CATEGORIES,
   CATALOG_PRODUCTS,
+  formatCartPrice,
   type CatalogCategoryId,
   type CatalogProduct,
 } from '../data/catalogPreview';
+import { ProductCard } from './ProductCard';
 import { ResilientImage } from './ResilientImage';
 
 interface CatalogueSceneProps {
@@ -24,9 +25,10 @@ interface CatalogueSceneProps {
   onToggleWishlist: (productId: string) => void;
   onAddToCart: (product: CatalogProduct, variantId: string) => void;
   onBackToShowroom: () => void;
+  onOpenCustomizer: () => void;
 }
 
-type SortOption = 'featured' | 'price-asc' | 'price-desc' | 'rating';
+type SortOption = 'featured' | 'price-asc' | 'price-desc';
 
 export function CatalogueScene({
   activeCategory,
@@ -35,12 +37,14 @@ export function CatalogueScene({
   onToggleWishlist,
   onAddToCart,
   onBackToShowroom,
+  onOpenCustomizer,
 }: CatalogueSceneProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState<SortOption>('featured');
   const [quickViewProduct, setQuickViewProduct] = useState<CatalogProduct | null>(null);
   const [quickViewVariant, setQuickViewVariant] = useState<string>('');
   const [addedFeedbackId, setAddedFeedbackId] = useState<string | null>(null);
+  const [toastText, setToastText] = useState<string | null>(null);
 
   useEffect(() => {
     if (!quickViewProduct) return;
@@ -66,66 +70,83 @@ export function CatalogueScene({
 
     if (sortBy === 'price-asc') list = [...list].sort((a, b) => a.price - b.price);
     if (sortBy === 'price-desc') list = [...list].sort((a, b) => b.price - a.price);
-    if (sortBy === 'rating') list = [...list].sort((a, b) => b.rating - a.rating);
     return list;
   }, [activeCategory, searchQuery, sortBy]);
 
-  const handleQuickAdd = (product: CatalogProduct, variantId?: string) => {
+  const handleAdd = (product: CatalogProduct, variantId?: string) => {
     const chosenVariant = variantId ?? product.variants[0].id;
     onAddToCart(product, chosenVariant);
     setAddedFeedbackId(product.id);
+    setToastText(`${product.name} added to your bag`);
     window.setTimeout(() => {
       setAddedFeedbackId((curr) => (curr === product.id ? null : curr));
     }, 1400);
+    window.setTimeout(() => {
+      setToastText((curr) => (curr === `${product.name} added to your bag` ? null : curr));
+    }, 2400);
   };
 
   return (
     <section
       id="catalogue"
       aria-labelledby="catalogue-heading"
-      className="min-h-screen bg-[#FFF8EB] text-[#252525]"
+      className="min-h-screen bg-[#F7F0E5] text-[#141713]"
     >
-      {/* Fluted deep burgundy architectural header band inspired by Sandrift 00:03 */}
-      <div className="bg-fluted-burgundy relative overflow-hidden pt-28 pb-16 text-[#FFF8EB] md:pt-32 md:pb-20">
+      {/* Editorial Deep Forest & Burgundy Header Band */}
+      <div className="bg-fluted-burgundy relative overflow-hidden pt-20 text-[#F7F0E5]">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#0F1419]/42 via-transparent to-[#2D080D]/62"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#10291F]/80 via-[#10291F]/28 to-[#141713]/72"
         />
 
-        <div className="relative mx-auto max-w-[1360px] px-6 md:px-12">
+        {/* Compact Promotional Banner */}
+        <div className="relative border-b border-[#D6B46A]/28 bg-[#10291F]/88 px-6 py-2.5 text-center backdrop-blur-sm">
+          <p className="inline-flex items-center gap-2 text-[11px] font-medium tracking-[0.22em] text-[#D6B46A] uppercase">
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>The Magic of Christmas Starts Here</span>
+            <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+          </p>
+        </div>
+
+        <div className="relative mx-auto max-w-[1360px] px-6 pb-12 pt-10 md:px-12 md:pb-16 md:pt-14">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <button
                 type="button"
                 onClick={onBackToShowroom}
-                className="mb-5 inline-flex items-center gap-2 text-[12px] tracking-[0.12em] text-[#D5B46A] uppercase transition-colors hover:text-[#FFF8EB]"
+                className="mb-5 inline-flex items-center gap-2 text-[12px] font-medium tracking-[0.12em] text-[#D6B46A] uppercase transition-colors hover:text-[#F7F0E5]"
               >
                 <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Back to Showroom</span>
               </button>
+
+              <p className="text-[11px] font-medium tracking-[0.22em] text-[#F7F0E5]/72 uppercase">
+                SANTORA – The Christmas Market
+              </p>
+
               <h1
                 id="catalogue-heading"
-                className="font-serif text-[clamp(2.5rem,5.2vw,4.5rem)] font-light leading-[1.03] tracking-[-0.015em] text-[#FFF8EB] [text-wrap:balance]"
+                className="mt-2 font-serif text-[clamp(2.4rem,5vw,4.3rem)] font-light leading-[1.04] tracking-[-0.015em] text-[#F7F0E5] [text-wrap:balance]"
               >
-                The Christmas Collection
+                Make This Christmas Magical
               </h1>
-              <p className="mt-3 max-w-xl text-[15px] font-light leading-[1.68] text-[#FFF8EB]/80">
-                Curated evergreens, botanical wreaths, wax-sealed hampers, and fluted glass
-                illumination crafted for quiet winter gatherings.
+
+              <p className="mt-3 max-w-xl text-[15px] font-light leading-[1.65] text-[#F7F0E5]/84">
+                Discover something special for every festive moment.
               </p>
             </div>
 
-            <div className="text-[13px] tracking-[0.06em] text-[#FFF8EB]/72 tabular-nums">
+            <div className="text-[13px] tracking-[0.06em] text-[#F7F0E5]/78 tabular-nums">
               Showing {filteredProducts.length}{' '}
-              {filteredProducts.length === 1 ? 'piece' : 'pieces'}
+              {filteredProducts.length === 1 ? 'product' : 'products'}
             </div>
           </div>
 
-          {/* Interactive category filter bar */}
+          {/* Working Category Filters */}
           <div
             role="tablist"
             aria-label="Filter Christmas catalogue categories"
-            className="mt-10 flex flex-wrap items-center gap-2 border-t border-[#FFF8EB]/15 pt-6"
+            className="mt-9 flex flex-wrap items-center gap-2.5 border-t border-[#F7F0E5]/16 pt-6"
           >
             {CATALOG_CATEGORIES.map((cat) => {
               const selected = activeCategory === cat.id;
@@ -136,10 +157,10 @@ export function CatalogueScene({
                   role="tab"
                   aria-selected={selected}
                   onClick={() => onSelectCategory(cat.id)}
-                  className={`rounded-full px-5 py-2.5 text-[12px] font-medium tracking-[0.08em] transition-colors whitespace-nowrap ${
+                  className={`rounded-full px-5 py-2.5 text-[12px] font-medium tracking-[0.06em] transition-colors whitespace-nowrap ${
                     selected
-                      ? 'bg-[#FFF8EB] text-[#164B35]'
-                      : 'border border-[#FFF8EB]/24 text-[#FFF8EB]/84 hover:border-[#D5B46A] hover:text-[#D5B46A]'
+                      ? 'bg-[#D6B46A] text-[#141713] shadow-sm'
+                      : 'border border-[#F7F0E5]/28 bg-[#10291F]/38 text-[#F7F0E5]/90 hover:border-[#D6B46A] hover:text-[#D6B46A]'
                   }`}
                 >
                   {cat.label}
@@ -150,52 +171,127 @@ export function CatalogueScene({
         </div>
       </div>
 
-      {/* Subtle utility bar: search & sort */}
-      <div className="border-b border-[#252525]/10 bg-[#FFF8EB]">
+      {/* Search & Sort Utility Bar */}
+      <div className="border-b border-[#10291F]/12 bg-[#F7F0E5]">
         <div className="mx-auto flex max-w-[1360px] flex-col justify-between gap-4 px-6 py-5 sm:flex-row sm:items-center md:px-12">
-          <div className="relative w-full max-w-sm">
+          <div className="relative w-full max-w-md">
             <Search
-              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#252525]/45"
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#141713]/45"
               aria-hidden="true"
             />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search trees, wreaths, gifts, lights..."
+              placeholder="Search products by name..."
               aria-label="Search Christmas catalogue"
-              className="w-full rounded-full border border-[#252525]/16 bg-white/75 py-2.5 pl-10 pr-4 text-[13px] text-[#252525] placeholder:text-[#252525]/45 focus:border-[#164B35] focus:outline-none"
+              className="w-full rounded-full border border-[#10291F]/18 bg-white py-2.5 pl-10 pr-10 text-[13.5px] text-[#141713] placeholder:text-[#141713]/45 focus:border-[#10291F] focus:outline-none focus:ring-1 focus:ring-[#10291F]"
             />
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#141713]/45 hover:text-[#851F32]"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
           </div>
 
           <div className="flex items-center gap-3 self-end sm:self-auto">
-            <label htmlFor="catalogue-sort" className="text-[12px] text-[#252525]/60">
-              Sort by
+            <label
+              htmlFor="catalogue-sort"
+              className="text-[12px] font-medium tracking-[0.06em] text-[#141713]/65 uppercase"
+            >
+              Sort
             </label>
             <select
               id="catalogue-sort"
               value={sortBy}
               onChange={(e) => setSortBy(e.target.value as SortOption)}
-              className="rounded-full border border-[#252525]/16 bg-white/75 px-4 py-2 text-[13px] text-[#252525] focus:border-[#164B35] focus:outline-none"
+              className="rounded-full border border-[#10291F]/18 bg-white px-4 py-2.5 text-[13px] text-[#141713] focus:border-[#10291F] focus:outline-none focus:ring-1 focus:ring-[#10291F]"
             >
               <option value="featured">Featured</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
-              <option value="rating">Top Rated</option>
             </select>
           </div>
         </div>
       </div>
 
-      {/* Product Grid */}
-      <div className="mx-auto max-w-[1360px] px-6 py-14 md:px-12 md:py-18">
-        {filteredProducts.length === 0 ? (
-          <div className="flex flex-col items-center justify-center py-20 text-center">
-            <p className="font-serif text-3xl font-light text-[#252525]">
-              No matching treasures found
+      {/* Prominent Entry Banner: Design Your Own Christmas Tree */}
+      <div className="mx-auto max-w-[1360px] px-6 pt-10 md:px-12 md:pt-12">
+        <div
+          className="relative grid grid-cols-1 items-center gap-6 overflow-hidden rounded-2xl border p-6 text-[#F7F0E5] shadow-xl transition-[background-color,border-color,box-shadow] duration-700 sm:p-8 md:grid-cols-12"
+          style={{
+            backgroundColor: 'var(--theme-surface)',
+            borderColor: 'var(--theme-glow)',
+            boxShadow: '0 18px 46px rgba(10, 20, 16, 0.22), inset 0 0 60px var(--theme-glow)',
+          }}
+        >
+          <div className="relative z-10 md:col-span-8">
+            <p
+              className="inline-flex items-center gap-1.5 text-[11px] font-medium tracking-[0.2em] uppercase"
+              style={{ color: 'var(--theme-accent)' }}
+            >
+              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              <span>Interactive Studio</span>
             </p>
-            <p className="mt-2 text-[14px] text-[#252525]/64">
-              Try clearing your search or choosing another category.
+            <h2 className="mt-2 font-serif text-[clamp(1.9rem,3.4vw,2.85rem)] font-light leading-[1.08] text-[#F7F0E5]">
+              Design Your Own Christmas Tree
+            </h2>
+            <p className="mt-2 max-w-xl text-[14.5px] font-light text-[#F7F0E5]/82">
+              Your Tree. Your Colours. Your Christmas Magic. Choose your size, ornaments,
+              topper, base, and live lighting mood — then add your custom creation to the bag.
+            </p>
+            <button
+              type="button"
+              onClick={onOpenCustomizer}
+              className="mt-5 inline-flex min-h-[46px] items-center gap-2 rounded-full px-7 text-[12px] font-semibold tracking-[0.16em] uppercase transition-[transform,filter] duration-200 hover:-translate-y-0.5 hover:brightness-110"
+              style={{
+                backgroundColor: 'var(--theme-accent)',
+                color: 'var(--theme-on-accent)',
+                boxShadow: '0 8px 24px var(--theme-glow)',
+              }}
+            >
+              <span>Start Designing</span>
+            </button>
+          </div>
+
+          <div className="relative flex justify-center md:col-span-4 md:justify-end">
+            <div
+              className="relative aspect-[3/4] w-40 overflow-hidden rounded-xl border sm:w-44"
+              style={{ borderColor: 'var(--theme-glow)' }}
+            >
+              <ResilientImage
+                src="/src/assets/images/customizer_bare_fir_tree_1798098736494.jpg"
+                alt="Evergreen Christmas tree ready to customize"
+                fallbackTone="dark"
+                className="h-full w-full object-cover"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0"
+                style={{
+                  background:
+                    'radial-gradient(60% 55% at 50% 45%, var(--theme-glow) 0%, transparent 72%)',
+                }}
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Product Grid */}
+      <div className="mx-auto max-w-[1360px] px-6 py-12 md:px-12 md:py-16">
+        {filteredProducts.length === 0 ? (
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-[#10291F]/10 bg-white/60 py-20 text-center">
+            <p className="font-serif text-3xl font-light text-[#141713]">
+              No matching festive treasures found
+            </p>
+            <p className="mt-2 text-[14px] text-[#141713]/65">
+              Try another keyword or reset your category filter.
             </p>
             <button
               type="button"
@@ -203,127 +299,24 @@ export function CatalogueScene({
                 setSearchQuery('');
                 onSelectCategory('all');
               }}
-              className="mt-6 rounded-full bg-[#164B35] px-6 py-2.5 text-[12px] font-medium tracking-[0.12em] text-[#FFF8EB] uppercase hover:bg-[#8F1D2C]"
+              className="mt-6 rounded-full bg-[#10291F] px-6 py-2.5 text-[12px] font-medium tracking-[0.12em] text-[#F7F0E5] uppercase transition-colors hover:bg-[#851F32]"
             >
-              Show All Collections
+              Show All Products
             </button>
           </div>
         ) : (
-          <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredProducts.map((product) => {
-              const isWished = wishlistIds.includes(product.id);
-              const isAdded = addedFeedbackId === product.id;
-
-              return (
-                <article
-                  key={product.id}
-                  className="group flex h-full flex-col justify-between transition-transform duration-300 hover:-translate-y-0.5"
-                >
-                  <div>
-                    {/* Product media frame */}
-                    <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-[#EDE6D8]">
-                      <button
-                        type="button"
-                        onClick={() => setQuickViewProduct(product)}
-                        aria-label={`Quick view ${product.name}`}
-                        className="block h-full w-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#164B35]"
-                      >
-                        <ResilientImage
-                          src={product.image}
-                          alt={product.imageAlt}
-                          fallbackTitle={product.name}
-                          fallbackTone="light"
-                          loading="lazy"
-                          className="h-full w-full object-cover object-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-                        />
-                      </button>
-
-                      {/* Wishlist toggle */}
-                      <button
-                        type="button"
-                        onClick={() => onToggleWishlist(product.id)}
-                        aria-label={
-                          isWished
-                            ? `Remove ${product.name} from wishlist`
-                            : `Add ${product.name} to wishlist`
-                        }
-                        aria-pressed={isWished}
-                        className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#FFF8EB]/90 text-[#252525] shadow-sm backdrop-blur-sm transition-colors hover:bg-[#FFF8EB] hover:text-[#8F1D2C]"
-                      >
-                        <Heart
-                          className={`h-4 w-4 ${isWished ? 'fill-[#8F1D2C] text-[#8F1D2C]' : ''}`}
-                          aria-hidden="true"
-                        />
-                      </button>
-
-                      {/* Hover Quick View trigger */}
-                      <button
-                        type="button"
-                        onClick={() => setQuickViewProduct(product)}
-                        className="absolute inset-x-3 bottom-3 flex h-9 items-center justify-center gap-2 rounded-full bg-[#0F1419]/82 text-[11px] font-medium tracking-[0.12em] text-[#FFF8EB] uppercase opacity-0 backdrop-blur-sm transition-opacity duration-200 hover:bg-[#164B35] group-hover:opacity-100 focus:opacity-100"
-                      >
-                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                        <span>Quick View</span>
-                      </button>
-                    </div>
-
-                    {/* Clean metadata (zero pill clutter) */}
-                    <div className="mt-4 flex items-center justify-between gap-2 text-[11px] tracking-[0.06em] text-[#252525]/56">
-                      <span>{product.categoryLabel}</span>
-                      <span className="inline-flex items-center gap-1 tabular-nums text-[#252525]/76">
-                        <Star
-                          className="h-3 w-3 fill-[#D5B46A] text-[#D5B46A]"
-                          aria-hidden="true"
-                        />
-                        {product.rating.toFixed(1)}
-                        <span className="text-[#252525]/45">({product.reviewCount})</span>
-                      </span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => setQuickViewProduct(product)}
-                      className="mt-1.5 block text-left font-serif text-[22px] font-medium leading-snug text-[#252525] transition-colors hover:text-[#164B35]"
-                    >
-                      {product.name}
-                    </button>
-
-                    <p className="mt-1.5 line-clamp-2 text-[13px] font-light leading-[1.55] text-[#252525]/68">
-                      {product.shortDescription}
-                    </p>
-                  </div>
-
-                  {/* Aligned price + Add to Cart baseline */}
-                  <div className="mt-5 flex items-center justify-between gap-3 border-t border-[#252525]/10 pt-4">
-                    <span className="text-[16px] font-medium text-[#252525] tabular-nums">
-                      ${product.price}
-                    </span>
-
-                    <button
-                      type="button"
-                      onClick={() => handleQuickAdd(product)}
-                      className={`inline-flex min-h-[38px] items-center gap-2 rounded-full px-4 text-[11px] font-medium tracking-[0.1em] uppercase transition-colors whitespace-nowrap ${
-                        isAdded
-                          ? 'bg-[#164B35] text-[#FFF8EB]'
-                          : 'border border-[#164B35]/40 text-[#164B35] hover:bg-[#164B35] hover:text-[#FFF8EB]'
-                      }`}
-                    >
-                      {isAdded ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Added</span>
-                        </>
-                      ) : (
-                        <>
-                          <ShoppingBag className="h-3.5 w-3.5" aria-hidden="true" />
-                          <span>Add to Cart</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            {filteredProducts.map((product) => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                isWishlisted={wishlistIds.includes(product.id)}
+                isAdded={addedFeedbackId === product.id}
+                onQuickView={setQuickViewProduct}
+                onToggleWishlist={onToggleWishlist}
+                onAddToBag={(p) => handleAdd(p)}
+              />
+            ))}
           </div>
         )}
       </div>
@@ -340,11 +333,11 @@ export function CatalogueScene({
             type="button"
             aria-label="Close quick view"
             onClick={() => setQuickViewProduct(null)}
-            className="absolute inset-0 bg-[#0F1419]/68 backdrop-blur-xs"
+            className="absolute inset-0 bg-[#141713]/72 backdrop-blur-[2px]"
           />
 
-          <div className="relative z-10 grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-xl bg-[#FFF8EB] text-[#252525] shadow-2xl md:grid-cols-2">
-            <div className="relative aspect-[4/3] w-full bg-[#EDE6D8] md:aspect-auto md:min-h-[460px]">
+          <div className="relative z-10 grid max-h-[90vh] w-full max-w-4xl grid-cols-1 overflow-y-auto rounded-2xl border border-[#D6B46A]/25 bg-[#F7F0E5] text-[#141713] shadow-2xl md:grid-cols-2">
+            <div className="relative aspect-square w-full bg-[#EAE1D2] md:aspect-auto md:min-h-[460px]">
               <ResilientImage
                 src={quickViewProduct.image}
                 alt={quickViewProduct.imageAlt}
@@ -352,20 +345,27 @@ export function CatalogueScene({
                 fallbackTone="light"
                 className="h-full w-full object-cover object-center"
               />
+              <button
+                type="button"
+                onClick={() => setQuickViewProduct(null)}
+                aria-label="Close quick view modal"
+                className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full bg-[#F7F0E5]/92 text-[#141713] shadow-md md:hidden"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
             </div>
 
             <div className="flex flex-col justify-between p-6 sm:p-9">
               <div>
                 <div className="flex items-start justify-between gap-4">
-                  <span className="text-[12px] tracking-[0.1em] text-[#8F1D2C]">
+                  <span className="text-[11px] font-medium tracking-[0.14em] text-[#851F32] uppercase">
                     {quickViewProduct.categoryLabel}
-                    {quickViewProduct.badge ? ` · ${quickViewProduct.badge}` : ''}
                   </span>
                   <button
                     type="button"
                     onClick={() => setQuickViewProduct(null)}
                     aria-label="Close quick view modal"
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-[#252525]/18 text-[#252525] transition-colors hover:border-[#8F1D2C] hover:text-[#8F1D2C]"
+                    className="hidden h-9 w-9 items-center justify-center rounded-full border border-[#141713]/18 text-[#141713] transition-colors hover:border-[#851F32] hover:text-[#851F32] md:flex"
                   >
                     <X className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -373,67 +373,60 @@ export function CatalogueScene({
 
                 <h2
                   id="quickview-title"
-                  className="mt-2 font-serif text-3xl font-light leading-tight text-[#252525]"
+                  className="mt-2 font-serif text-3xl font-medium leading-tight text-[#141713]"
                 >
                   {quickViewProduct.name}
                 </h2>
 
-                <div className="mt-2 flex items-center gap-4 text-[14px]">
-                  <span className="text-xl font-medium text-[#164B35] tabular-nums">
-                    $
-                    {quickViewProduct.price +
+                <p className="mt-2 font-serif text-2xl font-semibold text-[#10291F] tabular-nums">
+                  {formatCartPrice(
+                    quickViewProduct.price +
                       (quickViewProduct.variants.find((v) => v.id === quickViewVariant)
-                        ?.priceDelta ?? 0)}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[12px] text-[#252525]/68 tabular-nums">
-                    <Star
-                      className="h-3.5 w-3.5 fill-[#D5B46A] text-[#D5B46A]"
-                      aria-hidden="true"
-                    />
-                    {quickViewProduct.rating.toFixed(1)} ({quickViewProduct.reviewCount}{' '}
-                    reviews)
-                  </span>
-                </div>
+                        ?.priceDelta ?? 0),
+                    'INR'
+                  )}
+                </p>
 
-                <p className="mt-4 text-[14px] font-light leading-[1.7] text-[#252525]/76">
+                <p className="mt-4 text-[14px] font-normal leading-[1.68] text-[#141713]/76">
                   {quickViewProduct.storyDescription}
                 </p>
 
-                {/* Finish selector */}
-                <div className="mt-6">
-                  <p className="text-[12px] text-[#252525]/62">
-                    Finish:{' '}
-                    <span className="font-medium text-[#252525]">
-                      {quickViewProduct.variants.find((v) => v.id === quickViewVariant)
-                        ?.label ?? quickViewProduct.variants[0].label}
-                    </span>
-                  </p>
-                  <div className="mt-2.5 flex items-center gap-2.5">
-                    {quickViewProduct.variants.map((v) => {
-                      const active = v.id === quickViewVariant;
-                      return (
-                        <button
-                          key={v.id}
-                          type="button"
-                          onClick={() => setQuickViewVariant(v.id)}
-                          aria-label={`Select finish ${v.label}`}
-                          className={`h-7 w-7 rounded-full border transition-transform ${
-                            active
-                              ? 'scale-110 border-[#164B35] ring-2 ring-[#164B35]/30'
-                              : 'border-[#252525]/25 hover:scale-105'
-                          }`}
-                          style={{ backgroundColor: v.hex }}
-                        />
-                      );
-                    })}
+                {quickViewProduct.variants.length > 1 && (
+                  <div className="mt-6">
+                    <p className="text-[12px] text-[#141713]/65">
+                      Option:{' '}
+                      <span className="font-medium text-[#141713]">
+                        {quickViewProduct.variants.find((v) => v.id === quickViewVariant)
+                          ?.label ?? quickViewProduct.variants[0].label}
+                      </span>
+                    </p>
+                    <div className="mt-2.5 flex items-center gap-2.5">
+                      {quickViewProduct.variants.map((v) => {
+                        const active = v.id === quickViewVariant;
+                        return (
+                          <button
+                            key={v.id}
+                            type="button"
+                            onClick={() => setQuickViewVariant(v.id)}
+                            aria-label={`Select option ${v.label}`}
+                            className={`h-7 w-7 rounded-full border transition-transform ${
+                              active
+                                ? 'scale-110 border-[#10291F] ring-2 ring-[#D6B46A]'
+                                : 'border-[#141713]/25 hover:scale-105'
+                            }`}
+                            style={{ backgroundColor: v.hex }}
+                          />
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
+                )}
 
-                <dl className="mt-6 divide-y divide-[#252525]/10 border-t border-[#252525]/10 text-[12px]">
+                <dl className="mt-6 divide-y divide-[#10291F]/10 border-t border-[#10291F]/10 text-[12.5px]">
                   {quickViewProduct.specs.map((spec) => (
                     <div key={spec.label} className="flex justify-between gap-4 py-2">
-                      <dt className="text-[#252525]/56">{spec.label}</dt>
-                      <dd className="text-right font-medium text-[#252525] tabular-nums">
+                      <dt className="text-[#141713]/60">{spec.label}</dt>
+                      <dd className="text-right font-medium text-[#141713] tabular-nums">
                         {spec.value}
                       </dd>
                     </div>
@@ -445,24 +438,24 @@ export function CatalogueScene({
                 <button
                   type="button"
                   onClick={() => {
-                    handleQuickAdd(quickViewProduct, quickViewVariant);
+                    handleAdd(quickViewProduct, quickViewVariant);
                     setQuickViewProduct(null);
                   }}
-                  className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-[#164B35] px-6 text-[12px] font-medium tracking-[0.12em] text-[#FFF8EB] uppercase transition-colors hover:bg-[#8F1D2C]"
+                  className="inline-flex min-h-[46px] flex-1 items-center justify-center gap-2 rounded-full bg-[#10291F] px-6 text-[12px] font-medium tracking-[0.12em] text-[#F7F0E5] uppercase transition-colors hover:bg-[#851F32]"
                 >
                   <ShoppingBag className="h-4 w-4" aria-hidden="true" />
-                  <span>Add to Cart</span>
+                  <span>Add to Bag</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => onToggleWishlist(quickViewProduct.id)}
                   aria-label="Toggle wishlist"
-                  className="flex h-[46px] w-[46px] items-center justify-center rounded-full border border-[#252525]/22 text-[#252525] transition-colors hover:border-[#8F1D2C] hover:text-[#8F1D2C]"
+                  className="flex h-[46px] w-[46px] items-center justify-center rounded-full border border-[#10291F]/22 text-[#141713] transition-colors hover:border-[#851F32] hover:text-[#851F32]"
                 >
                   <Heart
                     className={`h-4 w-4 ${
                       wishlistIds.includes(quickViewProduct.id)
-                        ? 'fill-[#8F1D2C] text-[#8F1D2C]'
+                        ? 'fill-[#851F32] text-[#851F32]'
                         : ''
                     }`}
                     aria-hidden="true"
@@ -471,6 +464,18 @@ export function CatalogueScene({
               </div>
             </div>
           </div>
+        </div>
+      )}
+
+      {/* Subtle Add-to-Bag confirmation toast */}
+      {toastText && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-full border border-[#D6B46A]/55 bg-[#10291F] px-5 py-2.5 text-[12.5px] font-medium text-[#F7F0E5] shadow-xl whitespace-nowrap"
+        >
+          <Check className="h-4 w-4 text-[#D6B46A]" aria-hidden="true" />
+          <span>{toastText}</span>
         </div>
       )}
     </section>

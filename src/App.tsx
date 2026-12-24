@@ -9,13 +9,23 @@ import { NicheShowroom } from './components/NicheShowroom';
 import { ShowroomScene } from './components/ShowroomScene';
 import { StoreEntranceScene } from './components/StoreEntranceScene';
 import { StoryAndFooter } from './components/StoryAndFooter';
-import type {
-  CartItem,
-  CatalogCategoryId,
-  CatalogProduct,
-  NicheProduct,
-  SceneId,
+import { TreeCustomizerScene } from './components/TreeCustomizerScene';
+import {
+  CATALOG_PRODUCTS,
+  type CartItem,
+  type CatalogCategoryId,
+  type CatalogProduct,
+  type NicheProduct,
+  type SceneId,
 } from './data/catalogPreview';
+import {
+  BARE_TREE_IMAGE,
+  DEFAULT_TREE_CONFIG,
+  buildCustomTreeSummary,
+  generateSurpriseDesign,
+  getLightingTheme,
+  type TreeConfiguration,
+} from './data/treeCustomizerData';
 import { winterSound } from './utils/ambientSound';
 
 const CART_STORAGE_KEY = 'santora_cart_v1';
@@ -35,9 +45,18 @@ export default function App() {
   const [activeCategory, setActiveCategory] = useState<CatalogCategoryId>('all');
   const [soundEnabled, setSoundEnabled] = useState(false);
 
-  const [cartItems, setCartItems] = useState<CartItem[]>(() =>
-    typeof window === 'undefined' ? [] : loadStoredJson<CartItem[]>(CART_STORAGE_KEY, [])
-  );
+  const [cartItems, setCartItems] = useState<CartItem[]>(() => {
+    if (typeof window === 'undefined') return [];
+    const stored = loadStoredJson<CartItem[]>(CART_STORAGE_KEY, []);
+    // Normalize any legacy USD items to current unified INR catalog prices
+    return stored.map((item) => {
+      if (item.currency !== 'USD') return { ...item, currency: 'INR' };
+      const match = CATALOG_PRODUCTS.find((p) => p.id === item.productId);
+      return match
+        ? { ...item, price: match.price, currency: 'INR' }
+        : { ...item, price: Math.round(item.price * 20), currency: 'INR' };
+    });
+  });
   const [wishlistIds, setWishlistIds] = useState<string[]>(() =>
     typeof window === 'undefined'
       ? []
@@ -47,6 +66,20 @@ export default function App() {
   const [cartOpen, setCartOpen] = useState(false);
   const [wishlistOpen, setWishlistOpen] = useState(false);
   const [enteringStore, setEnteringStore] = useState(false);
+  const [treeConfig, setTreeConfig] = useState<TreeConfiguration>(DEFAULT_TREE_CONFIG);
+
+  // Sync dynamic lighting studio palette to global CSS custom properties
+  useEffect(() => {
+    const theme = getLightingTheme(treeConfig.lighting);
+    const root = document.documentElement.style;
+    root.setProperty('--theme-accent', theme.accent);
+    root.setProperty('--theme-highlight', theme.highlight);
+    root.setProperty('--theme-glow', theme.glow);
+    root.setProperty('--theme-glow-strong', theme.glowStrong);
+    root.setProperty('--theme-background', theme.background);
+    root.setProperty('--theme-surface', theme.surface);
+    root.setProperty('--theme-on-accent', theme.onAccent);
+  }, [treeConfig.lighting]);
 
   useEffect(() => {
     try {
@@ -117,6 +150,11 @@ export default function App() {
     [scrollTopInstant]
   );
 
+  const handleOpenCustomizer = useCallback(() => {
+    setScene('customizer');
+    scrollTopInstant();
+  }, [scrollTopInstant]);
+
   const handleNavigateHome = useCallback(() => {
     setScene('wonderland');
     scrollTopInstant();
@@ -163,7 +201,7 @@ export default function App() {
           variantLabel: variant.label,
           name: product.name,
           price: unitPrice,
-          currency: 'USD',
+          currency: 'INR',
           image: product.image,
           quantity: 1,
         },
@@ -198,6 +236,40 @@ export default function App() {
       ];
     });
   }, []);
+
+  // Add Part 5 customized Christmas tree to shared cart (keeps separate configs distinct)
+  const handleAddCustomTreeToBag = useCallback(
+    (config: TreeConfiguration, totalPrice: number) => {
+      const summary = buildCustomTreeSummary(config);
+      const productId = 'custom-christmas-tree';
+      setCartItems((prev) => {
+        const idx = prev.findIndex(
+          (item) =>
+            item.productId === productId && item.variantId === summary.variantId
+        );
+        if (idx >= 0) {
+          const next = [...prev];
+          next[idx] = { ...next[idx], quantity: next[idx].quantity + 1 };
+          return next;
+        }
+        return [
+          ...prev,
+          {
+            productId,
+            variantId: summary.variantId,
+            variantLabel: summary.variantLabel,
+            name: 'Custom Christmas Tree',
+            price: totalPrice,
+            currency: 'INR',
+            image: BARE_TREE_IMAGE.src,
+            quantity: 1,
+            customDetails: summary.details,
+          },
+        ];
+      });
+    },
+    []
+  );
 
   const handleUpdateCartQty = useCallback(
     (productId: string, variantId: string, delta: number) => {
@@ -255,9 +327,28 @@ export default function App() {
   );
 
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+  const activeLightingTheme = getLightingTheme(treeConfig.lighting);
 
   return (
-    <div className="min-h-screen bg-[#0F1419] text-[#FFF8EB]">
+    <div
+      className="min-h-screen text-[#FFF8EB] transition-colors duration-700"
+      style={{ backgroundColor: 'var(--theme-background)' }}
+    >
+      {/* Subtle site-wide ambient lighting mood wash when customized */}
+      {treeConfig.lightsOn && treeConfig.lighting !== 'warm-white' && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-50 transition-opacity duration-700"
+          style={{
+            background:
+              treeConfig.lighting === 'rainbow'
+                ? 'radial-gradient(65% 45% at 85% 12%, rgba(246,200,110,0.08) 0%, transparent 65%), radial-gradient(55% 45% at 15% 88%, rgba(168,124,224,0.09) 0%, transparent 65%)'
+                : `radial-gradient(70% 50% at 82% 10%, ${activeLightingTheme.glow} 0%, transparent 68%)`,
+            opacity: 0.42,
+          }}
+        />
+      )}
+
       {/* Hide global navbar inside Part 3 niche showroom since it has its own floating pill chrome */}
       {scene !== 'niche' && (
         <Navbar
@@ -271,7 +362,9 @@ export default function App() {
           onNavigateDiscover={handleNavigateDiscover}
           onNavigateStory={handleNavigateStory}
           onEnterShop={handleEnterStorefront}
+          onOpenShowroom={handleEnteredNicheShowroom}
           onOpenCatalogue={handleOpenCatalogue}
+          onOpenCustomizer={handleOpenCustomizer}
           onOpenCart={() => setCartOpen(true)}
           onOpenWishlist={() => setWishlistOpen(true)}
         />
@@ -336,6 +429,7 @@ export default function App() {
               onToggleWishlist={handleToggleWishlist}
               onAddToCart={handleAddToCart}
               onBackToShowroom={handleEnteredNicheShowroom}
+              onOpenCustomizer={handleOpenCustomizer}
             />
             <StoryAndFooter
               onNavigateHome={handleNavigateHome}
@@ -343,6 +437,17 @@ export default function App() {
               onEnterMarket={handleOpenGrandShowroom}
             />
           </>
+        )}
+
+        {scene === 'customizer' && (
+          <TreeCustomizerScene
+            config={treeConfig}
+            onUpdateConfig={setTreeConfig}
+            onSurpriseMe={() => setTreeConfig((prev) => generateSurpriseDesign(prev))}
+            onResetDesign={() => setTreeConfig(DEFAULT_TREE_CONFIG)}
+            onAddCustomTreeToBag={handleAddCustomTreeToBag}
+            onBackToCatalogue={() => handleOpenCatalogue('all')}
+          />
         )}
       </main>
 

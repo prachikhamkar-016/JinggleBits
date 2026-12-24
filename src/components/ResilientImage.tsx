@@ -1,10 +1,11 @@
-import { useState } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { Snowflake } from 'lucide-react';
 
 interface ResilientImageProps {
   src: string;
   alt: string;
   className?: string;
+  style?: CSSProperties;
   fallbackTitle?: string;
   fallbackTone?: 'dark' | 'light';
   loading?: 'eager' | 'lazy';
@@ -15,6 +16,7 @@ export function ResilientImage({
   src,
   alt,
   className = '',
+  style,
   fallbackTitle,
   fallbackTone = 'dark',
   loading = 'eager',
@@ -54,6 +56,7 @@ export function ResilientImage({
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
       className={className}
+      style={style}
     />
   );
 }

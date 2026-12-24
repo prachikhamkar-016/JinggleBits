@@ -139,7 +139,7 @@ export const APPROACH_PILLARS: ApproachPillar[] = [
   },
 ];
 
-export type SceneId = 'wonderland' | 'entrance' | 'niche' | 'showroom' | 'catalogue';
+export type SceneId = 'wonderland' | 'entrance' | 'niche' | 'showroom' | 'catalogue' | 'customizer';
 
 export type CatalogCategoryId = 'all' | 'trees' | 'decorations' | 'gifts' | 'ornaments';
 
@@ -159,6 +159,7 @@ export interface CatalogProduct {
   category: Exclude<CatalogCategoryId, 'all'>;
   categoryLabel: string;
   price: number;
+  currency?: 'INR' | 'USD';
   rating: number;
   reviewCount: number;
   image: string;
@@ -179,6 +180,7 @@ export interface CartItem {
   currency?: 'INR' | 'USD';
   image: string;
   quantity: number;
+  customDetails?: string[];
 }
 
 export interface NicheProduct {
@@ -243,7 +245,7 @@ export const STORE_IMAGES = {
 };
 
 export const CATALOG_CATEGORIES: { id: CatalogCategoryId; label: string }[] = [
-  { id: 'all', label: 'All Collections' },
+  { id: 'all', label: 'All Products' },
   { id: 'trees', label: 'Christmas Trees' },
   { id: 'decorations', label: 'Decorations' },
   { id: 'gifts', label: 'Gifts & Hampers' },
@@ -291,33 +293,205 @@ export const SHOWROOM_HOTSPOTS: ShowroomHotspot[] = [
 
 export const CATALOG_PRODUCTS: CatalogProduct[] = [
   {
+    id: 'alpine-fir-tree',
+    sku: 'SNT-01',
+    name: 'Alpine Fir Tree',
+    category: 'trees',
+    categoryLabel: 'Christmas Trees',
+    price: 4999,
+    currency: 'INR',
+    rating: 4.9,
+    reviewCount: 142,
+    image: '/src/assets/images/niche_alpine_fir_tree_1798096450923.jpg',
+    imageAlt:
+      'Alpine Fir Tree illuminated by a warm spotlight inside a walnut and antique-gold recessed display niche on a dark forest-green stone wall',
+    shortDescription:
+      'Bring home the magic of Christmas with a beautifully crafted 150 cm Alpine fir tree, designed to anchor every festive celebration.',
+    storyDescription:
+      'Hand-selected for its symmetrical evergreen silhouette and lush needle fullness. Arrives with easy hinged branches ready for warm fairy lights, ornaments, and ribbons.',
+    variants: [
+      { id: 'standard', label: 'Natural Forest Green', hex: '#10291F' },
+      { id: 'frosted-tip', label: 'Lightly Frosted', hex: '#DCE3E6', priceDelta: 400 },
+    ],
+    specs: [
+      { label: 'Height', value: '150 cm (5 ft)' },
+      { label: 'Material', value: 'Premium artificial pine' },
+      { label: 'Colour', value: 'Natural Forest Green' },
+      { label: 'Setup', value: 'Quick hinged assembly' },
+    ],
+    badge: 'Showroom Favourite',
+  },
+  {
+    id: 'golden-glow',
+    sku: 'SNT-02',
+    name: 'Golden Glow',
+    category: 'ornaments',
+    categoryLabel: 'Ornaments & Lights',
+    price: 899,
+    currency: 'INR',
+    rating: 4.9,
+    reviewCount: 118,
+    image: '/src/assets/images/niche_golden_glow_ornaments_1798096451394.jpg',
+    imageAlt:
+      'Golden Glow fluted champagne gold and deep burgundy Christmas ornaments arranged in a dark velvet tray inside an illuminated boutique display niche',
+    shortDescription:
+      'A curated collection of 12 elegant golden and burgundy Christmas ornaments that bring warmth and sparkle to your tree.',
+    storyDescription:
+      'Finished with subtle fluted detailing and muted metallic sheen to reflect warm evening candlelight without harsh glare. Presented in a keepsake velvet-lined tray.',
+    variants: [
+      { id: 'standard', label: 'Gold and Burgundy', hex: '#D6B46A' },
+      { id: 'burgundy-edit', label: 'Deep Burgundy Set', hex: '#851F32' },
+    ],
+    specs: [
+      { label: 'Set', value: '12 ornaments' },
+      { label: 'Material', value: 'Decorative premium finish' },
+      { label: 'Colour', value: 'Gold and Burgundy' },
+      { label: 'Storage', value: 'Velvet presentation tray' },
+    ],
+    badge: 'Showroom Favourite',
+  },
+  {
+    id: 'winter-wreath',
+    sku: 'SNT-03',
+    name: 'Winter Wreath',
+    category: 'decorations',
+    categoryLabel: 'Decorations',
+    price: 1499,
+    currency: 'INR',
+    rating: 4.8,
+    reviewCount: 96,
+    image: '/src/assets/images/niche_winter_wreath_1798096452291.jpg',
+    imageAlt:
+      'Winter Wreath with evergreen fir, burgundy berries, golden eucalyptus, and champagne silk ribbon displayed on a brass easel inside a lit boutique niche',
+    shortDescription:
+      'A beautifully detailed 45 cm evergreen wreath dressed with festive berries and golden accents to welcome Christmas home.',
+    storyDescription:
+      'Layered evergreen foliage finished with champagne eucalyptus sprigs, winter berries, and a cascading ribbon bow—crafted for front doors, mantels, or dining walls.',
+    variants: [
+      { id: 'standard', label: 'Forest Green and Gold', hex: '#164B35' },
+      { id: 'burgundy-bow', label: 'Burgundy Ribbon', hex: '#851F32' },
+    ],
+    specs: [
+      { label: 'Diameter', value: '45 cm' },
+      { label: 'Material', value: 'Artificial evergreen foliage' },
+      { label: 'Colour', value: 'Forest Green and Gold' },
+      { label: 'Use', value: 'Door, mantel or wall display' },
+    ],
+    badge: 'Showroom Favourite',
+  },
+  {
+    id: 'starlight-globe',
+    sku: 'SNT-04',
+    name: 'Starlight Globe',
+    category: 'decorations',
+    categoryLabel: 'Decorations',
+    price: 1299,
+    currency: 'INR',
+    rating: 4.9,
+    reviewCount: 104,
+    image: '/src/assets/images/niche_starlight_globe_1798096452986.jpg',
+    imageAlt:
+      'Starlight Globe glass snow globe with a glowing miniature alpine village on an antique-gold pedestal inside an illuminated boutique display niche',
+    shortDescription:
+      'A magical illuminated snow globe holding a miniature winter village, casting a warm festive glow wherever it is displayed.',
+    storyDescription:
+      'A timeless tabletop keepsake set atop an antique-gold pedestal. Swirling winter snow softly illuminates tiny snow-dusted chalets and evergreens.',
+    variants: [
+      { id: 'standard', label: 'Warm White and Gold', hex: '#D6B46A' },
+    ],
+    specs: [
+      { label: 'Feature', value: 'Illuminated miniature scene' },
+      { label: 'Material', value: 'Glass-look dome & decorative base' },
+      { label: 'Colour', value: 'Warm White and Gold' },
+      { label: 'Power', value: 'Battery LED soft glow' },
+    ],
+    badge: 'Showroom Favourite',
+  },
+  {
+    id: 'noel-gift-hamper',
+    sku: 'SNT-05',
+    name: 'Noel Gift Hamper',
+    category: 'gifts',
+    categoryLabel: 'Gifts & Hampers',
+    price: 2499,
+    currency: 'INR',
+    rating: 5.0,
+    reviewCount: 89,
+    image: '/src/assets/images/niche_noel_santa_hamper_1798097674770.jpg',
+    imageAlt:
+      'Noel Gift Hamper filled with winter candle, wax-sealed parcels, and pine displayed beside a velvet Santa Claus collectible inside an illuminated boutique niche',
+    shortDescription:
+      'A thoughtfully curated festive gift hamper packed in signature burgundy, forest green, and gold packaging to make every surprise unforgettable.',
+    storyDescription:
+      'Filled with hand-picked holiday treats, a warm winter candle, wax-sealed keepsake accents, and pine sprigs—dressed in ribbon and ready to gift directly beneath the tree.',
+    variants: [
+      { id: 'standard', label: 'Burgundy, Forest Green and Gold', hex: '#851F32' },
+    ],
+    specs: [
+      { label: 'Contents', value: 'Curated Christmas gifts' },
+      { label: 'Material', value: 'Premium festive gift packaging' },
+      { label: 'Colour', value: 'Burgundy, Forest Green & Gold' },
+      { label: 'Wrapping', value: 'Silk ribbon & gift card ready' },
+    ],
+    badge: 'Gift Ready',
+  },
+  {
+    id: 'santas-little-surprise',
+    sku: 'SNT-06',
+    name: "Santa's Little Surprise",
+    category: 'gifts',
+    categoryLabel: 'Gifts & Hampers',
+    price: 1799,
+    currency: 'INR',
+    rating: 4.9,
+    reviewCount: 116,
+    image: '/src/assets/images/product_santas_little_surprise_1798097676389.jpg',
+    imageAlt:
+      "Santa's Little Surprise handcrafted Santa Claus collectible figure in red velvet with ivory white fur trim, gold embroidery, and a festive linen gift sack",
+    shortDescription:
+      'Premium handcrafted Santa Claus collectible dressed in rich red velvet, white fur trim, gold embroidery, and a small linen gift sack.',
+    storyDescription:
+      'Sculpted with a warm, timeless expression, tiny brass spectacles, and a festive sack brimming with miniature parcels. Designed to stand gracefully beside gift hampers, mantels, or beneath the tree.',
+    variants: [
+      { id: 'standard', label: 'Red Velvet & White Fur', hex: '#851F32' },
+      { id: 'forest-trim', label: 'Forest & Gold Edition', hex: '#10291F' },
+    ],
+    specs: [
+      { label: 'Height', value: '38 cm collectible figure' },
+      { label: 'Attire', value: 'Red velvet & soft white fur' },
+      { label: 'Details', value: 'Brass bell & miniature gift sack' },
+      { label: 'Finish', value: 'Hand-dressed keepsake edition' },
+    ],
+    badge: 'Collector Piece',
+  },
+  {
     id: 'heritage-nordmann-fir',
     sku: 'STR-2026-01',
     name: 'Heritage Nordmann Fir',
     category: 'trees',
     categoryLabel: 'Christmas Trees',
-    price: 420,
+    price: 8999,
+    currency: 'INR',
     rating: 4.9,
     reviewCount: 128,
     image: STORE_IMAGES.featuredTree.src,
     imageAlt: STORE_IMAGES.featuredTree.alt,
     shortDescription:
-      'Symmetrical 7.5ft dressed evergreen illuminated with 600 warm champagne-gold micro lights, velvet ribbons, and a solid brass star.',
+      'Symmetrical 7.5ft dressed evergreen illuminated with 600 warm champagne-gold micro lights, velvet ribbons, and a brass star.',
     storyDescription:
-      'Our flagship showroom centerpiece. Sculpted from full-bodied Nordmann branches for lifelike softness and generous ornament spacing, arriving pre-strung with warm 2200K antique-wire lighting and a spun brass collar.',
+      'Our flagship gallery centerpiece. Sculpted from full-bodied Nordmann branches for lifelike softness and generous ornament spacing, arriving pre-strung with warm 2200K lighting.',
     variants: [
-      { id: 'burgundy-ribbon', label: 'Burgundy Velvet', hex: '#8F1D2C' },
-      { id: 'champagne-gold', label: 'Champagne Gold', hex: '#D5B46A' },
-      { id: 'forest-ribbon', label: 'Forest Pine', hex: '#164B35' },
-      { id: 'warm-cream', label: 'Warm Cream', hex: '#E8DEC8' },
+      { id: 'burgundy-ribbon', label: 'Burgundy Velvet', hex: '#851F32' },
+      { id: 'champagne-gold', label: 'Champagne Gold', hex: '#D6B46A' },
+      { id: 'forest-ribbon', label: 'Forest Pine', hex: '#10291F' },
     ],
     specs: [
       { label: 'Height', value: '7.5 ft (228 cm)' },
       { label: 'Illumination', value: '600 Warm 2200K Micro LEDs' },
       { label: 'Stand', value: 'Spun Aged Brass Collar' },
-      { label: 'Delivery', value: 'White-glove winter courier' },
+      { label: 'Delivery', value: 'Protective holiday box' },
     ],
-    badge: 'Showroom Centerpiece',
+    badge: 'Grand Edition',
   },
   {
     id: 'frosted-alpine-spruce',
@@ -325,7 +499,8 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     name: 'Frosted Alpine Spruce',
     category: 'trees',
     categoryLabel: 'Christmas Trees',
-    price: 365,
+    price: 6499,
+    currency: 'INR',
     rating: 4.8,
     reviewCount: 94,
     image: '/src/assets/images/category_christmas_trees_1798095456586.jpg',
@@ -334,11 +509,10 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     shortDescription:
       'A slender frosted silhouette lightly kissed with winter snow and pre-lit with soft golden fairy lights for calm interiors.',
     storyDescription:
-      'Inspired by snow-laden alpine evergreens at twilight, the Frosted Alpine Spruce brings airy Scandinavian proportion to apartments, studies, and tall sunlit foyers.',
+      'Inspired by snow-laden alpine evergreens at twilight, the Frosted Alpine Spruce brings airy proportion to apartments, studies, and sunlit foyers.',
     variants: [
       { id: 'frosted-ivory', label: 'Lightly Frosted', hex: '#DDE3E8' },
-      { id: 'natural-fir', label: 'Deep Evergreen', hex: '#164B35' },
-      { id: 'brass-baubles', label: 'Matte Brass Trim', hex: '#C5A25A', priceDelta: 45 },
+      { id: 'natural-fir', label: 'Deep Evergreen', hex: '#10291F' },
     ],
     specs: [
       { label: 'Height', value: '7.0 ft (213 cm)' },
@@ -353,24 +527,25 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     name: 'Velvet Noble Wreath',
     category: 'decorations',
     categoryLabel: 'Decorations',
-    price: 118,
+    price: 1899,
+    currency: 'INR',
     rating: 4.9,
     reviewCount: 162,
     image: STORE_IMAGES.wreath.src,
     imageAlt: STORE_IMAGES.wreath.alt,
     shortDescription:
-      'Hand-bound noble fir, frosted blue cedar, silver eucalyptus, and dark juniper berries finished with a cascading silk velvet bow.',
+      'Hand-bound noble fir, frosted blue cedar, silver eucalyptus, and dark juniper berries finished with a cascading velvet bow.',
     storyDescription:
-      'Crafted to frame front doors and stone mantels with quiet fragrance and rich botanical texture. Each wreath is wired by hand on a natural moss frame and finished to order with your chosen velvet ribbon.',
+      'Crafted to frame front doors and stone mantels with quiet fragrance and rich botanical texture, finished with your chosen velvet ribbon.',
     variants: [
-      { id: 'oxblood-velvet', label: 'Deep Burgundy', hex: '#8F1D2C' },
-      { id: 'forest-velvet', label: 'Forest Green', hex: '#164B35' },
-      { id: 'champagne-silk', label: 'Champagne Silk', hex: '#D5B46A' },
+      { id: 'oxblood-velvet', label: 'Deep Burgundy', hex: '#851F32' },
+      { id: 'forest-velvet', label: 'Forest Green', hex: '#10291F' },
+      { id: 'champagne-silk', label: 'Champagne Silk', hex: '#D6B46A' },
     ],
     specs: [
       { label: 'Diameter', value: '24 in (61 cm)' },
       { label: 'Botanicals', value: 'Noble fir, cedar & eucalyptus' },
-      { label: 'Ribbon', value: 'Wide double-faced silk velvet' },
+      { label: 'Ribbon', value: 'Wide double-faced velvet' },
       { label: 'Use', value: 'Interior or sheltered door' },
     ],
     badge: 'Artisan Made',
@@ -381,20 +556,20 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     name: 'Hearth Garland & Tapers',
     category: 'decorations',
     categoryLabel: 'Decorations',
-    price: 145,
+    price: 2199,
+    currency: 'INR',
     rating: 4.7,
     reviewCount: 83,
     image: '/src/assets/images/category_festive_decorations_1798095458315.jpg',
     imageAlt:
       'Botanical evergreen mantel garland paired with tall cream beeswax taper candles in aged brass holders',
     shortDescription:
-      'Complete mantel dressing pairing a lush 6ft cedar-and-eucalyptus swag with four aged-brass taper holders and pure beeswax candles.',
+      'Complete mantel dressing pairing a lush 6ft cedar-and-eucalyptus swag with four aged-brass taper holders and beeswax candles.',
     storyDescription:
-      'Designed to bring unmistakable candlelight warmth to fireplaces and long dining tables. Each brass holder develops a gentle vintage patina through winters to come.',
+      'Designed to bring unmistakable candlelight warmth to fireplaces and long dining tables through winters to come.',
     variants: [
       { id: 'aged-brass', label: 'Aged Brass', hex: '#B49454' },
-      { id: 'burgundy-tapers', label: 'Burgundy Ties', hex: '#8F1D2C' },
-      { id: 'ivory-beeswax', label: 'Natural Cream', hex: '#EFE5D1' },
+      { id: 'burgundy-tapers', label: 'Burgundy Ties', hex: '#851F32' },
     ],
     specs: [
       { label: 'Garland Length', value: '6 ft (183 cm)' },
@@ -409,19 +584,19 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     name: 'Winter Sanctuary Hamper',
     category: 'gifts',
     categoryLabel: 'Gifts & Hampers',
-    price: 215,
+    price: 3499,
+    currency: 'INR',
     rating: 5.0,
     reviewCount: 74,
     image: STORE_IMAGES.hamper.src,
     imageAlt: STORE_IMAGES.hamper.alt,
     shortDescription:
-      'Linen keepsake box curated with a forest wool throw, hand-poured pine candle, beeswax tapers, brass pinecone, and silk ribbon.',
+      'Linen keepsake box curated with a forest wool throw, pine candle, beeswax tapers, brass pinecone, and silk ribbon.',
     storyDescription:
-      'Packed at our gift-wrapping counter inside a reusable warm cream linen box. Ideal for gracious hosts, family milestones, or a quiet December indulgence.',
+      'Packed inside a reusable warm cream linen box. Ideal for gracious hosts, family milestones, or a quiet December indulgence.',
     variants: [
-      { id: 'forest-throw', label: 'Forest Green Throw', hex: '#164B35' },
-      { id: 'burgundy-ribbon', label: 'Burgundy Edition', hex: '#8F1D2C' },
-      { id: 'oat-cream', label: 'Warm Cream Linen', hex: '#DDD3C0' },
+      { id: 'forest-throw', label: 'Forest Green Throw', hex: '#10291F' },
+      { id: 'burgundy-ribbon', label: 'Burgundy Edition', hex: '#851F32' },
     ],
     specs: [
       { label: 'Box Material', value: 'Woven linen rigid keepsake' },
@@ -437,20 +612,20 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     name: 'Signature Gift Box Trio',
     category: 'gifts',
     categoryLabel: 'Gifts & Hampers',
-    price: 138,
+    price: 2299,
+    currency: 'INR',
     rating: 4.8,
     reviewCount: 112,
     image: '/src/assets/images/category_gifts_surprises_1798095457176.jpg',
     imageAlt:
       'Curated wrapped Christmas gift boxes in cream cotton paper, forest green linen, and burgundy paper with wax seals and pine sprigs',
     shortDescription:
-      'Three wax-sealed surprise parcels dressed in cotton paper, forest linen, and satin ribbon—ready to place directly beneath the tree.',
+      'Three wax-sealed surprise parcels dressed in cotton paper, forest linen, and satin ribbon—ready beneath the tree.',
     storyDescription:
-      'Each trio combines home fragrance, hand-dipped table accents, and a gilded winter keepsake. Presented in Santora’s unmistakable palette of cream, forest green, and deep burgundy.',
+      'Each trio combines home fragrance, hand-dipped table accents, and a gilded winter keepsake in Santora’s signature holiday palette.',
     variants: [
-      { id: 'santora-classic', label: 'Classic Palette', hex: '#164B35' },
-      { id: 'burgundy-luxe', label: 'Velvet Burgundy', hex: '#8F1D2C' },
-      { id: 'gold-edition', label: 'Champagne Gold', hex: '#D5B46A' },
+      { id: 'santora-classic', label: 'Classic Palette', hex: '#10291F' },
+      { id: 'burgundy-luxe', label: 'Velvet Burgundy', hex: '#851F32' },
     ],
     specs: [
       { label: 'Contents', value: '3 wrapped full-size gifts' },
@@ -465,19 +640,19 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     name: 'Fluted Brass Lantern Duo',
     category: 'ornaments',
     categoryLabel: 'Ornaments & Lights',
-    price: 168,
+    price: 2799,
+    currency: 'INR',
     rating: 4.9,
     reviewCount: 109,
     image: STORE_IMAGES.lanterns.src,
     imageAlt: STORE_IMAGES.lanterns.alt,
     shortDescription:
-      'Architectural pair of ribbed-glass and aged-brass pillar lanterns engineered to cast soft vertical reflections along entryways and hearths.',
+      'Architectural pair of ribbed-glass and aged-brass pillar lanterns engineered to cast soft golden reflections.',
     storyDescription:
-      'Inspired by the glowing lanterns lining Santora’s snowy courtyard. Thick fluted glass diffuses real or flickering LED pillar candles into warm shimmering ripples.',
+      'Inspired by the glowing lanterns lining Santora’s snowy courtyard. Thick fluted glass diffuses flickering pillar candles into warm shimmering ripples.',
     variants: [
       { id: 'antique-brass', label: 'Antique Brass', hex: '#B49454' },
       { id: 'charcoal-bronze', label: 'Dark Bronze', hex: '#383430' },
-      { id: 'champagne-brushed', label: 'Champagne Gold', hex: '#D5B46A' },
     ],
     specs: [
       { label: 'Heights', value: '11 in & 14 in paired set' },
@@ -493,24 +668,23 @@ export const CATALOG_PRODUCTS: CatalogProduct[] = [
     name: 'Heirloom Glass Bauble Set',
     category: 'ornaments',
     categoryLabel: 'Ornaments & Lights',
-    price: 96,
+    price: 1599,
+    currency: 'INR',
     rating: 4.9,
     reviewCount: 147,
     image: '/src/assets/images/category_ornaments_lights_1798095458097.jpg',
     imageAlt:
       'Hand-blown fluted champagne gold, smoked amber, frosted crystal, and deep burgundy glass baubles on forest green velvet with warm wire lights',
     shortDescription:
-      'Box of 12 mouth-blown fluted glass ornaments in smoked amber, mercury gold, frosted crystal, and burgundy, plus a strand of brass micro lights.',
+      'Box of 12 mouth-blown fluted glass ornaments in amber, mercury gold, crystal, and burgundy with brass micro lights.',
     storyDescription:
       'Individually blown and silvered to catch soft candlelight instead of harsh glare. Stored inside a deep forest green velvet-lined keepsake tray.',
     variants: [
-      { id: 'mixed-archive', label: 'Archive Mix', hex: '#D5B46A' },
-      { id: 'smoked-amber', label: 'Smoked Amber', hex: '#9A6B39' },
-      { id: 'deep-burgundy', label: 'Deep Burgundy', hex: '#8F1D2C' },
-      { id: 'frosted-pearl', label: 'Frosted Crystal', hex: '#DCE0E3' },
+      { id: 'mixed-archive', label: 'Archive Mix', hex: '#D6B46A' },
+      { id: 'deep-burgundy', label: 'Deep Burgundy', hex: '#851F32' },
     ],
     specs: [
-      { label: 'Quantity', value: '12 glass ornaments + 1 light strand' },
+      { label: 'Quantity', value: '12 glass ornaments + light strand' },
       { label: 'Diameter', value: '8 cm heirloom scale' },
       { label: 'Light Wire', value: '5m warm 2200K antique brass' },
       { label: 'Storage', value: 'Velvet-lined presentation box' },
@@ -544,9 +718,9 @@ export const NICHE_PRODUCTS: NicheProduct[] = [
     image: '/src/assets/images/niche_alpine_fir_tree_1798096450923.jpg',
     imageAlt:
       'Alpine Fir Tree illuminated by a warm spotlight inside a walnut and antique-gold recessed display niche on a dark forest-green stone wall',
-    cropScale: 1.38,
-    cropPosition: '50% 48%',
-    flyCenterYRatio: 0.68,
+    cropScale: 1.48,
+    cropPosition: '50% 60%',
+    flyCenterYRatio: 0.65,
   },
   {
     id: 'golden-glow',
@@ -567,9 +741,9 @@ export const NICHE_PRODUCTS: NicheProduct[] = [
     image: '/src/assets/images/niche_golden_glow_ornaments_1798096451394.jpg',
     imageAlt:
       'Golden Glow fluted champagne gold and deep burgundy Christmas ornaments arranged in a dark velvet tray inside an illuminated boutique display niche',
-    cropScale: 1.24,
-    cropPosition: '50% 50%',
-    flyCenterYRatio: 0.78,
+    cropScale: 1.54,
+    cropPosition: '50% 78%',
+    flyCenterYRatio: 0.72,
   },
   {
     id: 'winter-wreath',
@@ -590,9 +764,9 @@ export const NICHE_PRODUCTS: NicheProduct[] = [
     image: '/src/assets/images/niche_winter_wreath_1798096452291.jpg',
     imageAlt:
       'Winter Wreath with evergreen fir, burgundy berries, golden eucalyptus, and champagne silk ribbon displayed on a brass easel inside a lit boutique niche',
-    cropScale: 1.46,
-    cropPosition: '50% 47%',
-    flyCenterYRatio: 0.63,
+    cropScale: 1.62,
+    cropPosition: '50% 60%',
+    flyCenterYRatio: 0.62,
   },
   {
     id: 'starlight-globe',
@@ -613,9 +787,9 @@ export const NICHE_PRODUCTS: NicheProduct[] = [
     image: '/src/assets/images/niche_starlight_globe_1798096452986.jpg',
     imageAlt:
       'Starlight Globe glass snow globe with a glowing miniature alpine village on an antique-gold pedestal inside an illuminated boutique display niche',
-    cropScale: 1.32,
-    cropPosition: '50% 48%',
-    flyCenterYRatio: 0.7,
+    cropScale: 1.56,
+    cropPosition: '50% 72%',
+    flyCenterYRatio: 0.68,
   },
   {
     id: 'noel-gift-hamper',
@@ -628,17 +802,17 @@ export const NICHE_PRODUCTS: NicheProduct[] = [
     price: 2499,
     priceFormatted: '₹2,499',
     description:
-      'A thoughtfully curated festive gift hamper, beautifully packaged to make every Christmas surprise extra special.',
+      'A thoughtfully curated festive gift hamper styled beside our heirloom Santa Claus collectible—wrapped to make every Christmas surprise unforgettable.',
     material: 'Premium festive gift packaging',
     specLabel: 'Contents',
     specValue: 'Curated Christmas gifts',
     colour: 'Burgundy, Forest Green and Gold',
-    image: '/src/assets/images/niche_noel_gift_hamper_1798096454169.jpg',
+    image: '/src/assets/images/niche_noel_santa_hamper_1798097674770.jpg',
     imageAlt:
-      'Noel Gift Hamper open burgundy and forest green luxury box brimming with an amber candle, brass tree ornament, wax-sealed gifts, and silk ribbon inside a lit niche',
-    cropScale: 1.28,
-    cropPosition: '50% 50%',
-    flyCenterYRatio: 0.72,
+      'Noel Gift Hamper filled with winter candle, wax-sealed parcels, and pine displayed prominently beside a velvet Santa Claus collectible holding a lantern and gift sack inside an illuminated walnut boutique niche',
+    cropScale: 1.38,
+    cropPosition: '50% 70%',
+    flyCenterYRatio: 0.68,
   },
 ];
 

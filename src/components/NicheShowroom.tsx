@@ -121,9 +121,9 @@ export function NicheShowroom({
 
       const mobile = W <= 820;
       if (mobile) {
-        const S = Math.min((0.68 * W) / rect.w, (0.39 * H) / rect.h);
+        const S = Math.min((0.64 * W) / rect.w, (0.36 * H) / rect.h);
         const targetX = 0.5 * W;
-        const targetY = 0.285 * H;
+        const targetY = 0.29 * H;
         return {
           scale: S,
           x: targetX - rect.cx * S,
@@ -131,9 +131,9 @@ export function NicheShowroom({
         };
       }
 
-      const S = Math.min((0.285 * W) / rect.w, (0.76 * H) / rect.h, 2.38);
-      const targetX = W >= 1024 ? 0.62 * W : 0.56 * W;
-      const targetY = 0.5 * H;
+      const S = Math.min((0.30 * W) / rect.w, (0.76 * H) / rect.h, 2.38);
+      const targetX = W >= 1180 ? 0.65 * W : W >= 1024 ? 0.66 * W : 0.69 * W;
+      const targetY = 0.52 * H;
       return {
         scale: S,
         x: targetX - rect.cx * S,
@@ -614,106 +614,109 @@ export function NicheShowroom({
         }`}
         style={{
           background: isMobileLayout
-            ? 'linear-gradient(180deg, rgba(10,14,12,0.18) 0%, rgba(10,14,12,0.15) 42%, rgba(10,14,12,0.94) 58%, rgba(10,14,12,0.98) 100%)'
-            : 'linear-gradient(90deg, rgba(10,14,12,0.96) 0%, rgba(10,14,12,0.9) 27%, rgba(10,14,12,0.34) 44%, rgba(10,14,12,0) 58%)',
+            ? 'linear-gradient(180deg, rgba(10,14,12,0.42) 0%, rgba(10,14,12,0.12) 18%, rgba(10,14,12,0.12) 42%, rgba(10,14,12,0.92) 52%, rgba(10,14,12,0.98) 100%)'
+            : 'linear-gradient(90deg, rgba(10,14,12,0.96) 0%, rgba(10,14,12,0.92) 30%, rgba(10,14,12,0.38) 47%, rgba(10,14,12,0) 62%)',
         }}
       />
 
-      {/* TOP LEFT BRAND: SANTORA / THE CHRISTMAS MARKET + subtle interaction hint */}
-      <div className="fixed left-5 top-5 z-40 sm:left-9 sm:top-7">
+      {/* Unified, mathematically aligned top navigation header */}
+      <header className="fixed inset-x-0 top-0 z-40 flex h-[72px] items-center justify-between gap-4 px-5 sm:h-[80px] sm:px-9 lg:px-12">
+        {/* Left: Compact SANTORA brand lockup */}
         <button
           type="button"
           onClick={onNavigateHome}
           aria-label="Santora home"
-          className="block text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D6B46A]"
+          className="block shrink-0 text-left focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#D6B46A]"
         >
-          <span className="font-newsreader block text-[19px] font-normal leading-none tracking-[0.32em] text-[#F7F0E5] sm:text-[22px]">
+          <span className="font-newsreader block text-[17px] font-normal leading-none tracking-[0.28em] text-[#F7F0E5] sm:text-[20px]">
             SANTORA
           </span>
-          <span className="mt-1.5 block font-newsreader text-[7.8px] font-normal leading-none tracking-[0.28em] text-[#F7F0E5]/78 uppercase sm:text-[9px]">
+          <span className="mt-1.5 block font-newsreader text-[7.5px] font-normal leading-none tracking-[0.24em] text-[#F7F0E5]/74 uppercase sm:text-[8.5px]">
             The Christmas Market
           </span>
         </button>
 
-        <p
-          className={`mt-4 hidden font-newsreader text-[8.5px] tracking-[0.28em] text-[#F7F0E5]/65 uppercase transition-opacity duration-300 md:block ${
-            isZoomed ? 'opacity-0' : 'opacity-100'
+        {/* Center floating shop pill (Collection · Bag [counter]) */}
+        <nav
+          aria-label="Showroom shop navigation"
+          className={`flex h-[38px] shrink-0 items-center rounded-full border border-[#F7F0E5]/22 bg-[#141713]/68 pl-4 pr-2 text-[12px] text-[#F7F0E5] backdrop-blur-md md:absolute md:left-1/2 md:top-1/2 md:h-[42px] md:-translate-x-1/2 md:-translate-y-1/2 md:pl-5 md:pr-2.5 md:text-[13px] ${
+            pillSquishing
+              ? isMobileLayout
+                ? 'anim-pill-squish-mobile'
+                : 'anim-pill-squish'
+              : ''
           }`}
         >
-          Select a product to discover
-        </p>
-      </div>
+          <button
+            type="button"
+            onClick={() => (isZoomed ? backToShelf() : onOpenFullCatalogue('all'))}
+            className="whitespace-nowrap transition-colors hover:text-[#D6B46A]"
+          >
+            Collection
+          </button>
 
-      {/* CENTER FLOATING SHOP PILL (Collection · Bag [counter]) */}
-      <nav
-        aria-label="Showroom shop navigation"
-        className={`fixed right-4 top-4 z-40 flex h-[38px] items-center rounded-full border border-[#F7F0E5]/20 bg-[#141713]/58 pl-4 pr-2 text-[12px] text-[#F7F0E5] backdrop-blur-md md:right-auto md:left-1/2 md:top-6 md:h-[42px] md:-translate-x-1/2 md:pl-5 md:pr-2.5 md:text-[13px] ${
-          pillSquishing
-            ? isMobileLayout
-              ? 'anim-pill-squish-mobile'
-              : 'anim-pill-squish'
-            : ''
+          <span aria-hidden="true" className="mx-2.5 text-[#F7F0E5]/55 md:mx-3.5">
+            ·
+          </span>
+
+          <button
+            type="button"
+            onClick={onOpenCart}
+            aria-label={`Open shopping bag, ${cartCount} items`}
+            className="inline-flex items-center gap-2 whitespace-nowrap transition-colors hover:text-[#D6B46A]"
+          >
+            <ShoppingBag className="hidden h-3.5 w-3.5 sm:inline" aria-hidden="true" />
+            <span>Bag</span>
+            <span
+              ref={bagBubbleRef}
+              className={`inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-[#F7F0E5] px-1 text-[10.5px] font-medium text-[#141713] tabular-nums ${
+                bubbleBumping ? 'anim-bubble-bump' : ''
+              }`}
+            >
+              {cartCount}
+            </span>
+          </button>
+        </nav>
+
+        {/* Right: Wishlist & Full Catalogue (aligned identically to center pill) */}
+        <div className="hidden shrink-0 items-center gap-5 md:flex">
+          <button
+            type="button"
+            onClick={onOpenWishlist}
+            aria-label={`Open wishlist (${wishlistIds.length} saved)`}
+            className="inline-flex h-9 items-center gap-2 text-[11px] font-medium tracking-[0.14em] text-[#F7F0E5]/82 uppercase transition-colors hover:text-[#D6B46A] whitespace-nowrap"
+          >
+            <Heart
+              className={`h-3.5 w-3.5 ${wishlistIds.length > 0 ? 'fill-[#851F32] text-[#D6B46A]' : ''}`}
+              aria-hidden="true"
+            />
+            <span>Wishlist</span>
+            <span className="text-[#F7F0E5]/60 tabular-nums">({wishlistIds.length})</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onOpenFullCatalogue('all')}
+            className="inline-flex h-9 items-center border-b border-transparent text-[11px] font-medium tracking-[0.14em] text-[#F7F0E5]/78 uppercase transition-colors hover:border-[#D6B46A] hover:text-[#D6B46A] whitespace-nowrap"
+          >
+            Full Catalogue
+          </button>
+        </div>
+      </header>
+
+      {/* Subtle shelf-only interaction hint cleanly beneath header */}
+      <p
+        className={`pointer-events-none fixed left-9 top-[84px] z-20 hidden font-newsreader text-[9px] tracking-[0.26em] text-[#F7F0E5]/62 uppercase transition-opacity duration-300 md:block lg:left-12 ${
+          isZoomed ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        <button
-          type="button"
-          onClick={() => (isZoomed ? backToShelf() : onOpenFullCatalogue('all'))}
-          className="whitespace-nowrap transition-colors hover:text-[#D6B46A]"
-        >
-          Collection
-        </button>
-
-        <span aria-hidden="true" className="mx-2.5 text-[#F7F0E5]/55 md:mx-3.5">
-          ·
-        </span>
-
-        <button
-          type="button"
-          onClick={onOpenCart}
-          aria-label={`Open shopping bag, ${cartCount} items`}
-          className="inline-flex items-center gap-2 whitespace-nowrap transition-colors hover:text-[#D6B46A]"
-        >
-          <ShoppingBag className="hidden h-3.5 w-3.5 sm:inline" aria-hidden="true" />
-          <span>Bag</span>
-          <span
-            ref={bagBubbleRef}
-            className={`inline-flex h-[22px] min-w-[22px] items-center justify-center rounded-full bg-[#F7F0E5] px-1 text-[10.5px] font-medium text-[#141713] tabular-nums ${
-              bubbleBumping ? 'anim-bubble-bump' : ''
-            }`}
-          >
-            {cartCount}
-          </span>
-        </button>
-      </nav>
-
-      {/* Top right subtle wishlist & full catalogue link (desktop) */}
-      <div className="fixed right-6 top-7 z-40 hidden items-center gap-4 md:flex">
-        <button
-          type="button"
-          onClick={onOpenWishlist}
-          aria-label={`Open wishlist (${wishlistIds.length} saved)`}
-          className="inline-flex items-center gap-1.5 text-[11px] tracking-[0.14em] text-[#F7F0E5]/76 uppercase transition-colors hover:text-[#D6B46A]"
-        >
-          <Heart
-            className={`h-3.5 w-3.5 ${wishlistIds.length > 0 ? 'fill-[#851F32] text-[#D6B46A]' : ''}`}
-            aria-hidden="true"
-          />
-          <span className="tabular-nums">{wishlistIds.length}</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={() => onOpenFullCatalogue('all')}
-          className="text-[11px] tracking-[0.16em] text-[#F7F0E5]/68 uppercase transition-colors hover:text-[#D6B46A] whitespace-nowrap"
-        >
-          Full Catalogue
-        </button>
-      </div>
+        Select a product to discover
+      </p>
 
       {/* BOTTOM EDITORIAL INTRO COPY (shelf state only) */}
       <div
-        className={`pointer-events-none fixed inset-x-0 bottom-5 z-20 px-6 text-center transition-opacity duration-300 sm:bottom-8 ${
-          isZoomed ? 'opacity-0' : 'opacity-100'
+        className={`fixed inset-x-0 bottom-5 z-20 px-6 text-center transition-opacity duration-300 sm:bottom-8 ${
+          isZoomed ? 'pointer-events-none opacity-0' : 'pointer-events-auto opacity-100'
         }`}
       >
         <p className="font-newsreader text-[10px] tracking-[0.22em] text-[#D6B46A] uppercase sm:text-[12.5px]">
@@ -726,9 +729,27 @@ export function NicheShowroom({
           Five carefully curated festive favourites, made to bring warmth, wonder and joy
           into your home.
         </p>
-        <p className="mt-3 font-newsreader text-[8.5px] tracking-[0.28em] text-[#F7F0E5]/62 uppercase md:hidden">
-          Select a product to discover
-        </p>
+        <div className="mt-4 flex items-center justify-center gap-3">
+          <button
+            type="button"
+            onClick={() => onOpenFullCatalogue('all')}
+            className="inline-flex min-h-[38px] items-center justify-center rounded-full border border-[#D6B46A]/70 bg-[#10291F]/80 px-5 text-[11px] font-medium tracking-[0.16em] text-[#F7F0E5] uppercase backdrop-blur-sm transition-colors hover:bg-[#D6B46A] hover:text-[#141713]"
+          >
+            Explore Collection
+          </button>
+          <button
+            type="button"
+            onClick={onOpenWishlist}
+            aria-label={`Open wishlist (${wishlistIds.length} saved)`}
+            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#F7F0E5]/28 bg-[#141713]/72 px-4 text-[11px] font-medium tracking-[0.14em] text-[#F7F0E5] uppercase backdrop-blur-sm transition-colors hover:border-[#D6B46A] hover:text-[#D6B46A] md:hidden"
+          >
+            <Heart
+              className={`h-3.5 w-3.5 ${wishlistIds.length > 0 ? 'fill-[#851F32] text-[#D6B46A]' : ''}`}
+              aria-hidden="true"
+            />
+            <span className="tabular-nums">{wishlistIds.length}</span>
+          </button>
+        </div>
       </div>
 
       {/* PRODUCT DETAIL PANEL (staggered entrance while zoomed) */}
@@ -744,6 +765,7 @@ export function NicheShowroom({
           onBack={backToShelf}
           onPrev={() => stepNiche(-1)}
           onNext={() => stepNiche(1)}
+          onExploreGifts={onOpenFullCatalogue}
         />
       )}
 

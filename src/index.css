@@ -15,11 +15,22 @@
 }
 
 @layer base {
+  :root {
+    --theme-accent: #D6B46A;
+    --theme-highlight: #F8E1A4;
+    --theme-glow: rgba(214, 180, 106, 0.34);
+    --theme-glow-strong: rgba(245, 201, 107, 0.56);
+    --theme-background: #0D1713;
+    --theme-surface: #10291F;
+    --theme-on-accent: #141713;
+  }
+
   html {
     scroll-behavior: smooth;
     font-family: var(--font-sans);
-    background-color: #0F1419;
+    background-color: var(--theme-background);
     color: #FFF8EB;
+    transition: background-color 650ms ease;
   }
 
   body {
@@ -377,16 +388,16 @@
 /* Floating top pill squish & bag bubble pop upon landing */
 @keyframes pillSquish {
   0% {
-    transform: translateX(-50%) scale(1);
+    transform: translate(-50%, -50%) scale(1);
   }
   32% {
-    transform: translateX(-50%) scale(0.93);
+    transform: translate(-50%, -50%) scale(0.93);
   }
   68% {
-    transform: translateX(-50%) scale(1.05);
+    transform: translate(-50%, -50%) scale(1.05);
   }
   100% {
-    transform: translateX(-50%) scale(1);
+    transform: translate(-50%, -50%) scale(1);
   }
 }
 
@@ -503,6 +514,57 @@
   animation: flyArcVertical 900ms linear forwards;
 }
 
+/* =========================================================
+   PART 5: DYNAMIC LIGHTING & FAIRY LIGHT TWINKLE ANIMATIONS
+   ========================================================= */
+@keyframes fairyTwinkle {
+  0%,
+  100% {
+    opacity: 0.78;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+  }
+}
+
+@keyframes ambientLightPulse {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.045);
+  }
+}
+
+@keyframes topperHalo {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.anim-fairy-twinkle {
+  animation: fairyTwinkle var(--twinkle-dur, 2.8s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+.anim-ambient-pulse {
+  animation: ambientLightPulse 5.2s ease-in-out infinite;
+}
+
+.anim-topper-halo {
+  animation: topperHalo 3.4s ease-in-out infinite;
+}
+
 /* Reduced motion accessibility */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -527,7 +589,10 @@
   .anim-bubble-bump,
   .anim-heart-pop,
   .anim-toast,
-  .anim-fly-inner {
+  .anim-fly-inner,
+  .anim-fairy-twinkle,
+  .anim-ambient-pulse,
+  .anim-topper-halo {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;

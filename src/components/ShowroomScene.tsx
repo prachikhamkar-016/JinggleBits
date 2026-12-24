@@ -5,6 +5,7 @@ import {
   FEATURED_SHOWROOM_IDS,
   SHOWROOM_HOTSPOTS,
   STORE_IMAGES,
+  formatCartPrice,
   type CatalogCategoryId,
   type CatalogProduct,
   type LightingMood,
@@ -371,7 +372,7 @@ export function ShowroomScene({
                   {activeProduct.name}
                 </h3>
                 <span className="font-sans text-xl font-medium tracking-tight text-[#D5B46A] tabular-nums shrink-0">
-                  ${effectivePrice}
+                  {formatCartPrice(effectivePrice, 'INR')}
                 </span>
               </div>
               <p className="mt-3 text-[13px] font-light leading-[1.65] text-[#FFF8EB]/74">

@@ -13,7 +13,9 @@ interface NavbarProps {
   onNavigateDiscover: () => void;
   onNavigateStory: () => void;
   onEnterShop: () => void;
+  onOpenShowroom: () => void;
   onOpenCatalogue: (category: CatalogCategoryId) => void;
+  onOpenCustomizer: () => void;
   onOpenCart: () => void;
   onOpenWishlist: () => void;
 }
@@ -29,7 +31,9 @@ export function Navbar({
   onNavigateDiscover,
   onNavigateStory,
   onEnterShop,
+  onOpenShowroom,
   onOpenCatalogue,
+  onOpenCustomizer,
   onOpenCart,
   onOpenWishlist,
 }: NavbarProps) {
@@ -57,9 +61,17 @@ export function Navbar({
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-[background-color,border-color,backdrop-filter] duration-500 ${
         solidHeader
-          ? 'border-b border-[#FFF8EB]/12 bg-[#0F1419]/84 backdrop-blur-md'
+          ? 'border-b border-[#FFF8EB]/12 backdrop-blur-md'
           : 'border-b border-transparent bg-gradient-to-b from-[#0F1419]/58 to-transparent'
       }`}
+      style={
+        solidHeader
+          ? {
+              backgroundColor: 'color-mix(in srgb, var(--theme-background) 86%, transparent)',
+              borderBottomColor: 'var(--theme-glow)',
+            }
+          : undefined
+      }
     >
       <div className="mx-auto flex h-18 max-w-[1440px] items-center justify-between gap-6 px-6 md:h-20 md:px-10">
         {/* Zone 1: Minimal SANTORA wordmark */}
@@ -112,6 +124,17 @@ export function Navbar({
             </button>
             <button
               type="button"
+              onClick={() => handleLinkClick(onOpenShowroom)}
+              className={`text-[13px] tracking-[0.04em] transition-colors whitespace-nowrap shrink-0 ${
+                currentScene === 'showroom'
+                  ? 'text-[#D5B46A]'
+                  : 'text-[#FFF8EB]/80 hover:text-[#D5B46A]'
+              }`}
+            >
+              Showroom
+            </button>
+            <button
+              type="button"
               onClick={() => handleLinkClick(() => onOpenCatalogue('all'))}
               className={`text-[13px] tracking-[0.04em] transition-colors whitespace-nowrap shrink-0 ${
                 currentScene === 'catalogue' && activeCategory === 'all'
@@ -123,14 +146,14 @@ export function Navbar({
             </button>
             <button
               type="button"
-              onClick={() => handleLinkClick(() => onOpenCatalogue('trees'))}
+              onClick={() => handleLinkClick(() => onOpenCatalogue('gifts'))}
               className={`text-[13px] tracking-[0.04em] transition-colors whitespace-nowrap shrink-0 ${
-                currentScene === 'catalogue' && activeCategory === 'trees'
+                currentScene === 'catalogue' && activeCategory === 'gifts'
                   ? 'text-[#D5B46A]'
                   : 'text-[#FFF8EB]/80 hover:text-[#D5B46A]'
               }`}
             >
-              Christmas Trees
+              Gifts
             </button>
             <button
               type="button"
@@ -145,14 +168,20 @@ export function Navbar({
             </button>
             <button
               type="button"
-              onClick={() => handleLinkClick(() => onOpenCatalogue('gifts'))}
-              className={`text-[13px] tracking-[0.04em] transition-colors whitespace-nowrap shrink-0 ${
-                currentScene === 'catalogue' && activeCategory === 'gifts'
-                  ? 'text-[#D5B46A]'
-                  : 'text-[#FFF8EB]/80 hover:text-[#D5B46A]'
-              }`}
+              onClick={() => handleLinkClick(onOpenCustomizer)}
+              className="rounded-full border px-3.5 py-1 text-[12px] font-medium tracking-[0.06em] transition-colors whitespace-nowrap shrink-0"
+              style={{
+                borderColor:
+                  currentScene === 'customizer'
+                    ? 'var(--theme-accent)'
+                    : 'rgba(255,248,235,0.28)',
+                backgroundColor:
+                  currentScene === 'customizer' ? 'var(--theme-accent)' : 'transparent',
+                color:
+                  currentScene === 'customizer' ? 'var(--theme-on-accent)' : 'var(--theme-highlight)',
+              }}
             >
-              Gifts
+              Customize Tree
             </button>
           </nav>
         )}
@@ -257,6 +286,13 @@ export function Navbar({
                 </button>
                 <button
                   type="button"
+                  onClick={() => handleLinkClick(onOpenShowroom)}
+                  className="flex min-h-[44px] items-center border-b border-[#FFF8EB]/10 text-left font-serif text-2xl text-[#FFF8EB]/90 hover:text-[#D5B46A]"
+                >
+                  Showroom
+                </button>
+                <button
+                  type="button"
                   onClick={() => handleLinkClick(() => onOpenCatalogue('all'))}
                   className="flex min-h-[44px] items-center border-b border-[#FFF8EB]/10 text-left font-serif text-2xl text-[#FFF8EB]/90 hover:text-[#D5B46A]"
                 >
@@ -264,10 +300,10 @@ export function Navbar({
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleLinkClick(() => onOpenCatalogue('trees'))}
+                  onClick={() => handleLinkClick(() => onOpenCatalogue('gifts'))}
                   className="flex min-h-[44px] items-center border-b border-[#FFF8EB]/10 text-left font-serif text-2xl text-[#FFF8EB]/90 hover:text-[#D5B46A]"
                 >
-                  Christmas Trees
+                  Gifts &amp; Hampers
                 </button>
                 <button
                   type="button"
@@ -278,10 +314,21 @@ export function Navbar({
                 </button>
                 <button
                   type="button"
-                  onClick={() => handleLinkClick(() => onOpenCatalogue('gifts'))}
+                  onClick={() => handleLinkClick(() => onOpenCatalogue('trees'))}
                   className="flex min-h-[44px] items-center border-b border-[#FFF8EB]/10 text-left font-serif text-2xl text-[#FFF8EB]/90 hover:text-[#D5B46A]"
                 >
-                  Gifts &amp; Hampers
+                  Christmas Trees
+                </button>
+                <button
+                  type="button"
+                  onClick={() => handleLinkClick(onOpenCustomizer)}
+                  className="mt-2 flex min-h-[44px] items-center justify-center rounded-full text-[12px] font-semibold tracking-[0.12em] uppercase"
+                  style={{
+                    backgroundColor: 'var(--theme-accent)',
+                    color: 'var(--theme-on-accent)',
+                  }}
+                >
+                  Design Your Own Tree
                 </button>
                 <button
                   type="button"
